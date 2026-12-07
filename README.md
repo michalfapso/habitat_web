@@ -96,7 +96,7 @@ Ostatné texty sa upravujú v nasledujúcich súboroch. **Dôležité:** V tých
 - **Úvodná stránka**
   - SK: `src/pages/index.astro`
   - CZ: `src/pages/cz/index.astro`
-- **Hlavné menu**: `src/components/Layout.astro`
+- **Hlavné menu**: `src/layouts/Layout.astro`
 - **Pätička stránky**: `src/components/Footer.astro`
 - **Preklady textov použitých v komponentách**
   - SK: `src/i18n/sk.ts`
