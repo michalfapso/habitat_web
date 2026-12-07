@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { useTranslations } from '../i18n/utils';
+import FormProtection from './FormProtection.astro';
 
 const lang = Astro.currentLocale as keyof typeof import('../i18n/utils').languages;
 const t = useTranslations(lang);
@@ -30,6 +31,7 @@ const { id } = Astro.props;
             <input type="checkbox" name="form[consent]" value="1">
             <span set:html={t('contact-form.spracovanie-udajov')}></span>
         </label>
+        <FormProtection />
         <div class="contact-form__response"></div>
         <button class="secondary button has-arrow" type="submit">
             <svg class="icon icon-arrow"><use xlink:href="#icon-arrow"></use></svg>

@@ -14,6 +14,9 @@ define( 'EMAIL_RECIPIENT', 'info@habitat.sk' );
 define( 'ECOMAIL_API_KEY', '{{ ECOMAIL_API_KEY }}' );
 define( 'ECOMAIL_LIST_ID', 1 );
 
+// Cloudflare Turnstile. Verification is skipped while this is empty.
+define( 'TURNSTILE_SECRET_KEY', '{{ TURNSTILE_SECRET_KEY }}' );
+
 // Password for remote file hashing (used during deployment sync)
 define( 'PHP_SECRET_TOKEN', '{{ PHP_SECRET_TOKEN }}' );
 

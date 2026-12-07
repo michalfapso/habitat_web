@@ -1,0 +1,71 @@
+---
+// Bot protection fields for forms handled by php/inc/post.php.
+// Checked on the server in php/inc/form-protection.php. Place inside the <form>.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const lang = Astro.currentLocale === 'cz' ? 'cs' : 'sk';
+---
+
+<div class="form-protection-field" aria-hidden="true">
+    <input type="text" name="form[subject]" value="" tabindex="-1" autocomplete="off">
+</div>
+<input type="hidden" name="form[elapsed]" value="" data-form-elapsed>
+{siteKey && <div data-turnstile-sitekey={siteKey} data-turnstile-lang={lang}></div>}
+
+<style>
+    .form-protection-field {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+</style>
+
+<script>
+    // Capture phase: runs before app.js reads the form data in its own submit handler.
+    document.addEventListener('submit', (event) => {
+        const input = (event.target as HTMLElement).querySelector<HTMLInputElement>('[data-form-elapsed]');
+        if (input) input.value = String(Math.round(performance.now()));
+    }, true);
+
+    // Turnstile is loaded only once a visitor starts using a form.
+    let turnstileReady: Promise<any> | undefined;
+    function loadTurnstile() {
+        turnstileReady ??= new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            script.onload = () => resolve((window as any).turnstile);
+            script.onerror = reject;
+            document.head.append(script);
+        });
+        return turnstileReady;
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-turnstile-sitekey]').forEach((container) => {
+        const form = container.closest('form');
+        if (!form) return;
+
+        form.addEventListener('focusin', async () => {
+            try {
+                const turnstile = await loadTurnstile();
+                const widgetId = turnstile.render(container, {
+                    sitekey: container.dataset.turnstileSitekey,
+                    language: container.dataset.turnstileLang,
+                    appearance: 'interaction-only',
+                    size: 'flexible',
+                });
+
+                // A token works only once. app.js writes the server's answer into this element,
+                // so get a new token after every answer to allow another submit.
+                const response = form.querySelector('.contact-form__response');
+                if (response) {
+                    new MutationObserver(() => {
+                        if (response.innerHTML && turnstile.getResponse(widgetId)) turnstile.reset(widgetId);
+                    }).observe(response, { childList: true });
+                }
+            } catch (error) {
+                console.error('Turnstile could not be loaded', error);
+            }
+        }, { once: true });
+    });
+</script>

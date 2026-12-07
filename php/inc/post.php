@@ -5,12 +5,20 @@ use PHPMailer\PHPMailer\Exception;
 
 require '../vendor/autoload.php';
 require './config.php';
+require __DIR__ . '/form-protection.php';
 
 $form_valid        = true;
 $form_errors       = array();
 $availableServices = array( 'Domov na mieru', 'Habitat Konfigurátor', 'Archicheck' );
 
 if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
+	$protection_error = form_protection_error( $_POST, $_SERVER['REMOTE_ADDR'] ?? '' );
+	if ( null !== $protection_error ) {
+		http_response_code( 403 );
+		echo '<strong>' . $protection_error . '</strong>';
+		die();
+	}
+
 	if ( isset( $_POST['form']['newsletter'] ) ) {
 		$email   = isset( $_POST['form']['email'] ) ? filter_var( $_POST['form']['email'], FILTER_SANITIZE_EMAIL ) : null;
 		$consent = isset( $_POST['form']['consent'] ) ? true : false;

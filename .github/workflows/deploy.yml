@@ -26,6 +26,8 @@ jobs:
         run: npm install
 
       - name: Build Astro project
+        env:
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
         run: npm run build
 
       - name: Install PHP dependencies
@@ -39,7 +41,8 @@ jobs:
           SMTP_PASSWORD="${{ secrets.SMTP_PASSWORD }}" \
           ECOMAIL_API_KEY="${{ secrets.ECOMAIL_API_KEY }}" \
           PHP_SECRET_TOKEN="${{ secrets.PHP_SECRET_TOKEN }}" \
-          perl -pe 's|{{ SMTP_USERNAME }}|$ENV{"SMTP_USERNAME"}|g; s|{{ SMTP_PASSWORD }}|$ENV{"SMTP_PASSWORD"}|g; s|{{ ECOMAIL_API_KEY }}|$ENV{"ECOMAIL_API_KEY"}|g; s|{{ PHP_SECRET_TOKEN }}|$ENV{"PHP_SECRET_TOKEN"}|g' \
+          TURNSTILE_SECRET_KEY="${{ secrets.TURNSTILE_SECRET_KEY }}" \
+          perl -pe 's|{{ SMTP_USERNAME }}|$ENV{"SMTP_USERNAME"}|g; s|{{ SMTP_PASSWORD }}|$ENV{"SMTP_PASSWORD"}|g; s|{{ ECOMAIL_API_KEY }}|$ENV{"ECOMAIL_API_KEY"}|g; s|{{ PHP_SECRET_TOKEN }}|$ENV{"PHP_SECRET_TOKEN"}|g; s|{{ TURNSTILE_SECRET_KEY }}|$ENV{"TURNSTILE_SECRET_KEY"}|g' \
           dist/php/inc/config.php.template > dist/php/inc/config.php
 
       - name: Install lftp
