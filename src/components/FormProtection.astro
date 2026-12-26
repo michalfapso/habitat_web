@@ -28,7 +28,8 @@ const lang = Astro.currentLocale === 'cz' ? 'cs' : 'sk';
         if (input) input.value = String(Math.round(performance.now()));
     }, true);
 
-    // Turnstile is loaded only once a visitor starts using a form.
+    // Turnstile is loaded only once a form is shown, so that its token is usually ready by the time
+    // the visitor submits (the footer newsletter scrolled into view, or the contact modal opened).
     let turnstileReady: Promise<any> | undefined;
     function loadTurnstile() {
         turnstileReady ??= new Promise((resolve, reject) => {
@@ -45,7 +46,12 @@ const lang = Astro.currentLocale === 'cz' ? 'cs' : 'sk';
         const form = container.closest('form');
         if (!form) return;
 
-        form.addEventListener('focusin', async () => {
+        let started = false;
+        const start = async () => {
+            if (started) return;
+            started = true;
+            observer?.disconnect();
+            form.removeEventListener('focusin', start);
             try {
                 const turnstile = await loadTurnstile();
                 const widgetId = turnstile.render(container, {
@@ -66,6 +72,15 @@ const lang = Astro.currentLocale === 'cz' ? 'cs' : 'sk';
             } catch (error) {
                 console.error('Turnstile could not be loaded', error);
             }
-        }, { once: true });
+        };
+
+        // A form inside a hidden modal does not intersect until the modal opens.
+        const observer = 'IntersectionObserver' in window
+            ? new IntersectionObserver((entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) start();
+            }, { rootMargin: '200px' })
+            : undefined;
+        observer?.observe(form);
+        form.addEventListener('focusin', start);
     });
 </script>
