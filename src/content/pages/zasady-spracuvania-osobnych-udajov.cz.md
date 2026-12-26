@@ -35,7 +35,8 @@ V případě, že je poskytnutí osobních údajů zákonným/smluvním požadav
 V případě podání námitky týkající se zpracování Vašich osobních údajů máte právo podat podnět
     nebo žádost písemně na adresu sídla společnosti: Ulica Závodu Matador 4030/4, 851 01 Bratislava -
     městská část Petržalka nebo na e-mail: info@habitat.sk. Správce neprovádí přenos osobních
-    údajů do třetích zemí nebo mezinárodním organizacím.
+    údajů do třetích zemí nebo mezinárodním organizacím, s výjimkou ochrany formulářů před spamem
+    (viz níže).
 
 ## Web
 
@@ -202,6 +203,128 @@ V případě podání námitky týkající se zpracování Vašich osobních úd
     </tr>
 </table>
 
+### Ochrana formulářů před spamem
+
+<table border='1'>
+    <tr>
+        <td>
+            4. Účel zpracování </td>
+        <td>
+            ochrana kontaktního formuláře a formuláře pro přihlášení k odběru novinek před zneužitím
+            automatizovanými programy (spamem)
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Právní základ</td>
+        <td>
+            oprávněný zájem ve smyslu čl. 6 odst. 1 písm. f) Nařízení GDPR. Hlavním oprávněným zájmem
+            je zabezpečení webu a ochrana správce i třetích osob před zneužitím formulářů
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Kategorie subjektů údajů
+        </td>
+        <td>
+            návštěvníci webu, kteří používají kontaktní formulář nebo formulář pro odběr novinek
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Kategorie osobních údajů
+        </td>
+        <td>
+            IP adresa, technické údaje o prohlížeči a zařízení, údaje o interakci s formulářem
+            (např. doba vyplnění)
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Kategorie příjemců </td>
+        <td>
+            partner zajišťující správu webové stránky, poskytovatel služby Cloudflare Turnstile
+            (Cloudflare, Inc., USA) jako zpracovatel a v rozsahu zlepšování rozpoznávání botů
+            jako samostatný správce, subjekty, kterým je správce povinen poskytnout osobní údaje
+            ze zákona
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Lhůta pro výmaz osobních údajů</td>
+        <td>
+            pro účel omezení počtu odeslání se IP adresa uchovává v pseudonymizované podobě
+            v dočasném úložišti serveru a používá se 10 minut; údaje zpracovávané službou Cloudflare
+            Turnstile podle podmínek společnosti Cloudflare. Záznamy serveru o návštěvách webu
+            jsou popsány v části Návštěva webu
+        </td>
+    </tr>
+    <tr>
+        <td>Předávání osobních údajů do třetích zemí nebo mezinárodním organizacím
+        </td>
+        <td>
+            USA (Cloudflare, Inc.) na základě rozhodnutí Evropské komise o odpovídající ochraně
+            (rámec pro ochranu údajů mezi EU a USA) </td>
+    </tr>
+</table>
+
+
+### Návštěva webu
+
+<table border='1'>
+    <tr>
+        <td>
+            5. Účel zpracování</td>
+        <td>
+            provoz a zabezpečení webové stránky, odhalování a řešení chyb a útoků
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Právní základ</td>
+        <td>
+            oprávněný zájem ve smyslu čl. 6 odst. 1 písm. f) Nařízení GDPR. Hlavním oprávněným zájmem
+            je zajištění bezpečného a spolehlivého provozu webu
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Kategorie subjektů údajů</td>
+        <td>
+            návštěvníci webu
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Kategorie osobních údajů</td>
+        <td>
+            IP adresa, datum a čas požadavku, požadovaná stránka, údaje o prohlížeči (User-Agent),
+            odkazující stránka
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Kategorie příjemců</td>
+        <td>
+            poskytovatel webhostingu, partner zajišťující správu webové stránky, subjekty, kterým
+            je správce povinen poskytnout osobní údaje ze zákona
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Lhůta pro výmaz osobních údajů</td>
+        <td>
+            15 dní od návštěvy webu
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Předávání osobních údajů do třetích zemí nebo mezinárodním organizacím</td>
+        <td>
+            neprovádí se
+        </td>
+    </tr>
+</table>
 
 ## Obchodní činnost
 
