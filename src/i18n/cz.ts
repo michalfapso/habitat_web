@@ -26,6 +26,7 @@ export default {
   "contact-form.placeholder-description": "Popište projekt",
   "contact-form.spracovanie-udajov": 'Ke zpracování osobních údajů dochází za účelem vyřízení Vaší žádosti. Bližší informace jsou dostupné <a href="/cz/zasady-zpracovani-osobnich-udaju" target="_blank">ZDE</a>.',
   "contact-form.submit": "Odeslat",
+  "form-protection.verifying": "Ověřujeme, že nejste robot. Formulář se odešle za chvíli.",
   "services.title": "Naše služby",
   "projects.title": "Projekty pasivních domů",
   "projects.all": "Všechny projekty",

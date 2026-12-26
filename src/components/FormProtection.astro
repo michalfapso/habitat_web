@@ -1,15 +1,19 @@
 ---
 // Bot protection fields for forms handled by php/inc/post.php.
 // Checked on the server in php/inc/form-protection.php. Place inside the <form>.
+import { useTranslations } from '../i18n/utils';
+
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
-const lang = Astro.currentLocale === 'cz' ? 'cs' : 'sk';
+const locale = Astro.currentLocale as keyof typeof import('../i18n/utils').languages;
+const t = useTranslations(locale);
+const lang = locale === 'cz' ? 'cs' : 'sk';
 ---
 
 <div class="form-protection-field" aria-hidden="true">
     <input type="text" name="form[subject]" value="" tabindex="-1" autocomplete="off">
 </div>
 <input type="hidden" name="form[elapsed]" value="" data-form-elapsed>
-{siteKey && <div data-turnstile-sitekey={siteKey} data-turnstile-lang={lang}></div>}
+{siteKey && <div data-turnstile-sitekey={siteKey} data-turnstile-lang={lang} data-turnstile-wait={t('form-protection.verifying')}></div>}
 
 <style>
     .form-protection-field {
@@ -22,10 +26,30 @@ const lang = Astro.currentLocale === 'cz' ? 'cs' : 'sk';
 </style>
 
 <script>
-    // Capture phase: runs before app.js reads the form data in its own submit handler.
+    type FormState = { start: () => void; ready: () => boolean; waiting: boolean };
+    const forms = new WeakMap<HTMLFormElement, FormState>();
+
+    // Capture phase on document: runs before app.js reads and sends the form in its own submit handler.
     document.addEventListener('submit', (event) => {
-        const input = (event.target as HTMLElement).querySelector<HTMLInputElement>('[data-form-elapsed]');
+        const form = event.target as HTMLFormElement;
+        const input = form.querySelector<HTMLInputElement>('[data-form-elapsed]');
         if (input) input.value = String(Math.round(performance.now()));
+
+        // Without a Turnstile token the server would reject the submit, so hold it and send it
+        // as soon as the token arrives (in a few seconds, or after the visitor solves a challenge).
+        const state = forms.get(form);
+        if (!state || state.ready()) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        state.waiting = true;
+        const response = form.querySelector('.contact-form__response');
+        const text = form.querySelector<HTMLElement>('[data-turnstile-wait]')?.dataset.turnstileWait;
+        if (response && text) {
+            const message = document.createElement('strong');
+            message.textContent = text;
+            response.replaceChildren(message);
+        }
+        state.start();
     }, true);
 
     // Turnstile is loaded only once a form is shown, so that its token is usually ready by the time
@@ -47,18 +71,36 @@ const lang = Astro.currentLocale === 'cz' ? 'cs' : 'sk';
         if (!form) return;
 
         let started = false;
+        let failed = false;
+        let widgetId: string | undefined;
+        let turnstileApi: any;
+        const state: FormState = {
+            start: () => start(),
+            // Let the submit through if Turnstile could not load: the server then explains what happened.
+            ready: () => failed || (widgetId !== undefined && !!turnstileApi.getResponse(widgetId)),
+            waiting: false,
+        };
+        forms.set(form, state);
+        const send = () => {
+            if (!state.waiting) return;
+            state.waiting = false;
+            if (form.requestSubmit) form.requestSubmit();
+            else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        };
+
         const start = async () => {
             if (started) return;
             started = true;
             observer?.disconnect();
             form.removeEventListener('focusin', start);
             try {
-                const turnstile = await loadTurnstile();
-                const widgetId = turnstile.render(container, {
+                const turnstile = turnstileApi = await loadTurnstile();
+                widgetId = turnstile.render(container, {
                     sitekey: container.dataset.turnstileSitekey,
                     language: container.dataset.turnstileLang,
                     appearance: 'interaction-only',
                     size: 'flexible',
+                    callback: send,
                 });
 
                 // A token works only once. app.js writes the server's answer into this element,
@@ -71,6 +113,8 @@ const lang = Astro.currentLocale === 'cz' ? 'cs' : 'sk';
                 }
             } catch (error) {
                 console.error('Turnstile could not be loaded', error);
+                failed = true;
+                send();
             }
         };
 

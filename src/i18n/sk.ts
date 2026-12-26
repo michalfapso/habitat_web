@@ -26,6 +26,7 @@ export default {
   "contact-form.placeholder-description": "Popíšte projekt",
   "contact-form.spracovanie-udajov": 'K spracúvaniu osobných údajov dochádza za účelom vybavenia Vašej žiadosti. Bližšie informácie sú dostupné <a href="/zasady-spracuvania-osobnych-udajov" target="_blank">TU</a>.',
   "contact-form.submit": "Odoslať",
+  "form-protection.verifying": "Overujeme, že nie ste robot. Formulár sa odošle o chvíľu.",
   "services.title": "Naše služby",
   "projects.title": "Projekty pasívnych domov",
   "projects.all": "Všetky projekty",
